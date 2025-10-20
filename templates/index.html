@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script type="module" src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="page-title">
+      <header>
+        <h1 id="page-title">Password Analyzer 🔐</h1>
+        <p>Check whether your password meets our policy and see how strong it is before sending it anywhere else.</p>
+      </header>
+
+      <form id="password-form" novalidate>
+        <label for="password-input">Password</label>
+        <input
+          type="password"
+          id="password-input"
+          name="password"
+          minlength="4"
+          autocomplete="new-password"
+          placeholder="Enter password…"
+          aria-describedby="password-help"
+          required>
+        <p class="helper-text" id="password-help">
+          Minimum 10 characters, mix upper/lowercase, numbers, and symbols for the best score.
+        </p>
+        <button type="submit" id="analyzeBtn">Analyze password</button>
+      </form>
+
+      <div
+        class="feedback feedback--info"
+        role="status"
+        aria-live="polite"
+        data-role="feedback"
+        data-visible="false">
+      </div>
+
+      <article class="score-card is-hidden" data-role="results">
+        <div class="status" data-role="valid-status" data-valid="false">
+          <span aria-hidden="true">❌</span>
+          <p>Password validity</p>
+        </div>
+        <div>
+          <strong data-role="valid-text">Not evaluated yet.</strong>
+        </div>
+
+        <div>
+          <div class="score-bar" aria-hidden="true">
+            <span data-role="score-bar"></span>
+          </div>
+          <p class="result-details">
+            Score: <span data-role="score-value">0</span>
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
